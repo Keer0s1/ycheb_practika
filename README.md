@@ -42,17 +42,13 @@ practika/
 
 ### 1. Клонировать репозиторий
 ```bash
-git clone <ваш-репозиторий>
-cd practika
+git clone 
 ```
 
 ### 2. Настроить базу данных
 
 Создайте файл `backend/.env`:
 ```env
-DATABASE_URL="postgresql://postgres:12345@localhost:5432/edumatch?schema=public"
-JWT_SECRET="edumatch_super_secret_key_2024"
-PORT=3001
 ```
 
 ### 3. Запустить бэкенд
@@ -139,7 +135,3 @@ npm run dev
 - Socket.io
 
 ---
-
-## 📄 Лицензия
-
-MIT
