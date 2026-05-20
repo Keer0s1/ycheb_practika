@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  email     String   @unique
+  password  String
+  role      Role     @default(STUDENT)
+  createdAt DateTime @default(now())
+
+  tutor        Tutor?
+  reviews      Review[]
+  bookings     Booking[]
+  chatMessages ChatMessage[]
+  application  TutorApplication?
+}
+
+enum Role {
+  STUDENT
+  TUTOR
+  ADMIN
+}
+
+model Tutor {
+  id           Int     @id @default(autoincrement())
+  userId       Int     @unique
+  fullName     String?
+  bio          String?
+  subjects     String?
+  experience   Int     @default(0)
+  education    String?
+  pricePerHour Float   @default(0)
+  rating       Float   @default(0)
+  reviewCount  Int     @default(0)
+  photoUrl     String?
+  approved     Boolean @default(false)
+
+  user           User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviews        Review[]
+  bookings       Booking[]
+  profileChanges TutorProfileChange[]
+}
+
+model TutorApplication {
+  id          Int               @id @default(autoincrement())
+  userId      Int               @unique
+  fullName    String
+  subject     String
+  education   String
+  experience  String
+  resumeText  String?
+  status      ApplicationStatus @default(PENDING)
+  adminNote   String?
+  createdAt   DateTime          @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model TutorProfileChange {
+  id        Int               @id @default(autoincrement())
+  tutorId   Int
+  changes   String
+  status    ApplicationStatus @default(PENDING)
+  adminNote String?
+  createdAt DateTime          @default(now())
+
+  tutor Tutor @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int      @default(5)
+  comment   String?
+  createdAt DateTime @default(now())
+  tutorId   Int
+  studentId Int
+
+  tutor   Tutor @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  student User  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id        Int           @id @default(autoincrement())
+  date      DateTime
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  tutorId   Int
+  studentId Int
+
+  tutor   Tutor @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  student User  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELED
+}
+
+model ChatMessage {
+  id          Int      @id @default(autoincrement())
+  message     String
+  timestamp   DateTime @default(now())
+  senderId    Int
+  readByAdmin Boolean  @default(false)
+
+  sender User @relation(fields: [senderId], references: [id], onDelete: Cascade)
+}

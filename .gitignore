@@ -1,0 +1,31 @@
+# Личные заметки — не выкладывать на GitHub!
+МОИ_ДАННЫЕ.txt
+
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Переменные окружения — НИКОГДА не выкладывай на GitHub!
+.env
+.env.local
+.env.production
+backend/.env
+
+# Сборка
+dist/
+build/
+
+# OS файлы
+.DS_Store
+Thumbs.db
+
+# Редакторы
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Логи
+*.log
+logs/
